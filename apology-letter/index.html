@@ -1,54 +1,88 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f2eb"><title>I'm Sorry, My Love ♡</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffe8ee">
+<title>For Sayang ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f7f2eb;--ink:#39332f;--muted:#887c73;--rose:#bd7774;--line:#e9ded4}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;display:grid;place-items:center;padding:34px 18px;overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;width:280px;height:280px;border:1px solid #eadbd0;border-radius:50%;pointer-events:none}body:before{top:-170px;left:-130px}body:after{right:-160px;bottom:-170px}
-.wrap{width:min(100%,660px);position:relative}.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin:0 4px 22px}
-.card{background:#fffdfa;border:1px solid #eee5dc;box-shadow:0 24px 70px #5c45300d;padding:clamp(30px,7vw,66px);position:relative}
-.stamp{width:58px;height:58px;border:1px solid #e8c9c3;border-radius:50%;display:grid;place-items:center;color:var(--rose);font-size:25px;margin:0 auto 28px}
-.eyebrow{text-align:center;color:var(--rose);font-size:10px;letter-spacing:.24em;text-transform:uppercase}
-h1{font:500 clamp(38px,8vw,58px)/1.08 'Playfair Display',serif;text-align:center;margin:15px 0 12px;letter-spacing:-.04em}
-h1 em{color:var(--rose);font-weight:500}.sub{text-align:center;color:var(--muted);font:italic 16px 'Playfair Display',serif;margin:0 0 34px}
-.rule{height:1px;background:var(--line);margin:0 0 30px}
-.letter{font-size:14px;line-height:1.95;color:#625951}.letter p{margin:0 0 17px}.letter .dear{font:italic 20px 'Playfair Display',serif;color:var(--ink);margin-bottom:20px}
-.note{background:#f8f1eb;border-left:2px solid #d5a19a;padding:16px 18px;margin:25px 0;font:italic 16px/1.7 'Playfair Display',serif;color:#6c5550}
-.sign{font:italic 22px 'Playfair Display',serif;margin-top:28px;color:var(--rose)}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
-button{border:1px solid #d8aaa2;background:#bd7774;color:white;padding:13px 21px;font:500 11px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.2s}
-button:hover{transform:translateY(-2px);background:#a96361}button.secondary{background:transparent;color:#8d6560;border-color:#eadbd0}
-.response{display:none;text-align:center;margin-top:24px;padding:18px;background:#f8f1eb;color:#725954;font:italic 18px 'Playfair Display',serif}.response.show{display:block;animation:fade .5s}
-.foot{text-align:center;color:#a4978e;font-size:10px;letter-spacing:.13em;margin-top:20px}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(max-width:480px){.top{font-size:9px}.card{padding:34px 25px}.letter{font-size:13px}}
-</style>
-</head>
-<body><main class="wrap">
-<div class="top"><span>a little note for you</span><span>♡ &nbsp; always</span></div>
-<article class="card">
-<div class="stamp">♡</div><div class="eyebrow">an official-ish statement</div>
-<h1>I'm sorry,<br><em>my love.</em></h1>
-<p class="sub">Please accept this tiny piece of my heart.</p><div class="rule"></div>
-<section class="letter">
-<p class="dear">To my favourite human,</p>
-<p>I would like to formally apologise for my recent behaviour. After a very serious investigation (conducted by me, with absolutely no external supervision), I have concluded that… yes. I was being a little silly.</p>
-<p>I'm sorry for upsetting you, for not getting it right, and for any unnecessary stress I caused. You deserve patience, kindness, and someone who listens properly — especially when that someone is me.</p>
-<div class="note">“I may not always be right, but I am always willing to be bribed into doing better… preferably with a hug.”</div>
-<p>Jokes aside, I really do care about you. I don't want to win an argument; I want us to be okay. I'll try to understand you better, communicate properly, and let my actions do the apologising too.</p>
-<p>Thank you for being you, even when I'm being a certified headache.</p>
-<p class="sign">With love (and a very guilty face),<br>Your favourite troublemaker ♡</p>
-</section>
-<div class="actions"><button id="forgive">I accept your apology ♡</button><button class="secondary" id="hug">Send a virtual hug</button></div>
-<div class="response" id="response" aria-live="polite"></div>
-</article><div class="foot">MADE WITH LOVE · NO REFUNDS ON HUGS</div>
-</main>
+:root{--pink:#f66c98;--pink2:#e94f83;--ink:#39232d;--muted:#8d6c79;--paper:#fff9fa;--line:#f5d6e0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font-family:'Nunito',sans-serif;background:radial-gradient(ellipse at 18% 15%,#fff9f5 0,transparent 35%),radial-gradient(ellipse at 85% 80%,#ffdce8 0,transparent 38%),linear-gradient(135deg,#ffeef2,#ffe0eb 55%,#fff0e9);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#eaa7bc 1px,transparent 1px);background-size:19px 19px;z-index:0}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,5vw,58px);background:#fff9f6b8;backdrop-filter:blur(12px);border-bottom:1px solid #fff;position:relative;z-index:4}
+.brand{font-weight:900;font-size:15px;letter-spacing:.02em}.brand small{display:block;text-align:center;color:#c88a9e;font-size:9px;font-weight:700;letter-spacing:.13em}
+.pill{border:1px solid #f4c9d7;background:#fff8fb;color:#bd6684;border-radius:30px;padding:8px 13px;font:800 11px 'Nunito';text-decoration:none}
+main{position:relative;z-index:1}.page{min-height:calc(100svh - 58px);display:none;align-items:center;justify-content:center;padding:42px 18px 54px}.page.active{display:flex;animation:pageIn .65s cubic-bezier(.2,.8,.2,1) both}
+.hero{width:min(100%,760px);text-align:center;position:relative;padding:24px 12px}.tag{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #f5cbd8;border-radius:30px;background:#fff9fbd9;color:#c76c8b;font-size:11px;font-weight:900;letter-spacing:.04em;box-shadow:0 6px 22px #b95b7a0d}
+h1{font-size:clamp(35px,7.4vw,66px);line-height:1.08;letter-spacing:-.045em;margin:18px 0 14px;font-weight:1000;color:#3c2630}h1 span{color:var(--pink2)}.intro{max-width:530px;margin:0 auto;color:#866875;font-size:clamp(14px,2.2vw,17px);line-height:1.85;font-weight:700}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:27px;padding:14px 25px;border:0;border-radius:40px;color:white;background:linear-gradient(110deg,#fb83a8,#e9447d);font:900 13px 'Nunito';letter-spacing:.015em;box-shadow:0 9px 22px #e75d8d4d;cursor:pointer;transition:transform .25s,box-shadow .25s,filter .25s}
+.cta:hover{transform:translateY(-4px) scale(1.035);box-shadow:0 14px 28px #e75d8d66;filter:saturate(1.12)}.cta:active{transform:scale(.98)}
+.tiny{font-size:11px;color:#b48696;margin-top:17px;font-weight:800}
+.float-heart{position:absolute;opacity:.7;pointer-events:none;animation:float 5s ease-in-out infinite}.heart-a{font-size:42px;left:5%;top:7%}.heart-b{font-size:29px;right:8%;top:16%;animation-delay:-2s}.heart-c{font-size:24px;left:14%;bottom:10%;animation-delay:-1s}.heart-d{font-size:38px;right:10%;bottom:4%;animation-delay:-3s}
+.letter-card{width:min(100%,690px);padding:clamp(25px,6vw,52px);background:#fffaf8ed;border:1px solid #fff;box-shadow:0 25px 80px #9f52631c;border-radius:27px;position:relative;overflow:hidden}
+.letter-card:before{content:"";position:absolute;inset:9px;border:1px solid #f6dbe2;border-radius:20px;pointer-events:none}
+.back{border:0;background:transparent;color:#bc718a;font:900 12px 'Nunito';cursor:pointer;padding:4px 0 17px;position:relative}
+.letter-title{text-align:center;font:italic 500 clamp(30px,6vw,44px) 'Playfair Display';color:#d76f91;margin:0 0 8px}
+.letter-sub{text-align:center;color:#b28594;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:25px}
+.letter-body{position:relative;color:#71545f;font-size:15px;line-height:1.95;font-weight:700}.letter-body p{margin:0 0 16px}.letter-body .dear{font:italic 21px 'Playfair Display';color:#4d3440}
+.soft-note{background:#fff0f4;border-left:3px solid #ee91ad;padding:14px 17px;border-radius:0 13px 13px 0;margin:20px 0;color:#a15c75;font:italic 17px/1.7 'Playfair Display'}
+.signature{font:italic 24px 'Playfair Display';color:#d56f90;margin-top:22px}
+.question{margin:34px auto 0;padding-top:27px;border-top:1px solid #f4dce4;text-align:center;position:relative}
+.question h2{font:italic 500 clamp(28px,5vw,39px) 'Playfair Display';margin:0 0 7px;color:#4a303b}.question p{font-size:13px;color:#a17a88;font-weight:800;margin:0 0 20px}
+.answer-zone{height:62px;display:flex;justify-content:center;align-items:center;gap:14px;position:relative;max-width:340px;margin:auto}
+.answer{border:0;border-radius:30px;min-width:112px;padding:12px 22px;font:900 13px 'Nunito';cursor:pointer;transition:transform .2s,box-shadow .2s}
+.yes{color:#fff;background:linear-gradient(110deg,#fa83a7,#e8467c);box-shadow:0 8px 19px #e65b8b3d}.yes:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 12px 23px #e65b8b55}
+.no{color:#9b8990;background:#fff;border:1px solid #f0e1e5;position:relative;z-index:2}
+.yay{display:none;margin:20px auto 0;padding:18px;background:#fff0f4;border-radius:17px;color:#b45c7c;font:italic 20px 'Playfair Display';max-width:430px;animation:pageIn .5s}.yay.show{display:block}
+footer{text-align:center;color:#bd8b9d;font-size:10px;letter-spacing:.12em;font-weight:900;padding:0 15px 22px;position:relative;z-index:2}
+.particle{position:fixed;top:-50px;z-index:0;pointer-events:none;animation:fall linear forwards;filter:drop-shadow(0 3px 5px #d87b9820)}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg);opacity:.12}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-15px) rotate(8deg)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){header{height:54px}.page{min-height:calc(100svh - 54px);padding:24px 13px 38px}.hero{padding:36px 4px}.heart-a{left:1%;top:1%;font-size:30px}.heart-b{right:1%;top:8%;font-size:24px}.heart-c{left:3%;bottom:1%}.heart-d{right:2%;bottom:0}.letter-card{border-radius:21px}.letter-body{font-size:14px}.answer-zone{gap:9px}.answer{min-width:100px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body>
+<header><span class="pill" id="backTop" style="visibility:hidden">← Back</span><div class="brand">To My Love <small>an apology, wrapped in hearts</small></div><span class="pill">♡ &nbsp; Sayang</span></header>
+<main>
+<section class="page active" id="home"><div class="hero">
+<span class="float-heart heart-a">♡</span><span class="float-heart heart-b">💗</span><span class="float-heart heart-c">🥺</span><span class="float-heart heart-d">♡</span>
+<div class="tag">✿ &nbsp; a tiny apology dashboard</div>
+<h1>I'm really, really <span>sorry</span> 🥺</h1>
+<p class="intro">Diva Shina, sayang… I want to apologise for everything I've done these past few days. I know I haven't handled things the way I should have, and I'm truly sorry. I made this little page because you deserve more than a quick “sorry” from me.</p>
+<button class="cta" id="readBtn">♡ &nbsp; Hear me out, sayang</button>
+<div class="tiny">A little note from me to you · made with love</div>
+</div></section>
+<section class="page" id="letter"><article class="letter-card">
+<button class="back" id="backBtn">← &nbsp; back to the beginning</button>
+<h2 class="letter-title">A little something from my heart</h2><div class="letter-sub">for Diva Shina · my sayang ♡</div>
+<div class="letter-body">
+<p class="dear">Sayang,</p>
+<p>I've been wanting to say this properly. I'm really, really sorry for everything that's happened over these past few days. I'm sorry for the things I've done, for the way I've acted, and for making you feel hurt. I know saying sorry won't magically fix everything, but I hope you know I mean every word.</p>
+<p>I miss you so much. I miss us, our little moments, our silly conversations, and just having you close. I want us to be okay again. I don't expect everything to become perfect in one day, but I do want us to work through this together, one step at a time.</p>
+<div class="soft-note">I know I made a mistake, and I'm sorry I didn't make things right sooner. You deserved that effort from me earlier. I wish I'd done better.</div>
+<p>And I'm especially sorry that I made you feel the same way I once felt when things happened between us. I understand how painful and disappointing that can be. I should have remembered how it felt instead of putting you in that position. I never want to make you feel that way again.</p>
+<p>I can't change what I've already done, sayang, but I can take responsibility for it. I want to listen properly, be more thoughtful, and show you through my actions that I'm serious about doing better. I won't just say I won't repeat it — I'll put in the effort to make sure my actions match my words.</p>
+<p>You're my favourite person, my favourite notification, and honestly my favourite part of this whole chaotic little life. If life were code, you're the part I'd never want to debug away. 🤍</p>
+<p>I love you a lot, Diva Shina. I miss you, I care about you, and I really want to make it up to you. No pressure to forget how you feel or pretend it didn't happen. I just hope you'll let me try, and that we can find our way back to our happy little us.</p>
+<p class="signature">I'm truly sorry, sayang. I love you. ♡</p>
+</div>
+<div class="question"><h2>Will you forgive me?</h2><p>One tiny question… and one very hopeful boy 🥺</p>
+<div class="answer-zone" id="answerZone"><button class="answer yes" id="yesBtn">YES! ♡</button><button class="answer no" id="noBtn">No 😶</button></div>
+<div class="yay" id="yay">You have no idea how happy that makes me. I love you, sayang. Come here, I owe you the biggest hug. 🥹💗</div>
+</div></article></section>
+</main><footer>MADE WITH A LITTLE COURAGE & A LOT OF LOVE ♡</footer>
 <script>
-const response=document.getElementById('response');
-document.getElementById('forgive').addEventListener('click',()=>{response.textContent='You just made my whole day. I owe you the biggest hug. ♡';response.classList.add('show');});
-document.getElementById('hug').addEventListener('click',()=>{response.textContent=' ༼ つ ❤️ _ ❤️ ༽つ  sending you the warmest hug';response.classList.add('show');});
+const home=document.getElementById('home'),letter=document.getElementById('letter'),backTop=document.getElementById('backTop');
+function show(which){home.classList.toggle('active',which==='home');letter.classList.toggle('active',which==='letter');backTop.style.visibility=which==='letter'?'visible':'hidden';window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('readBtn').addEventListener('click',()=>show('letter'));
+document.getElementById('backBtn').addEventListener('click',()=>show('home'));
+backTop.addEventListener('click',()=>show('home'));
+const zone=document.getElementById('answerZone'),no=document.getElementById('noBtn'),yes=document.getElementById('yesBtn');
+function dodge(){const z=zone.getBoundingClientRect(),b=no.getBoundingClientRect();const maxX=Math.max(0,z.width-b.width),maxY=12;const x=Math.random()*maxX-maxX/2;const y=(Math.random()*2-1)*maxY;no.style.position='absolute';no.style.left='50%';no.style.top='50%';no.style.transform='translate(calc(-50% + '+x+'px),calc(-50% + '+y+'px))';}
+no.addEventListener('pointerenter',dodge);no.addEventListener('pointerdown',e=>{e.preventDefault();dodge()});no.addEventListener('click',e=>{e.preventDefault();dodge()});
+yes.addEventListener('click',()=>{document.getElementById('yay').classList.add('show');yes.textContent='YAY! 💗';for(let i=0;i<18;i++)setTimeout(makeParticle,i*65);});
+const symbols=['♡','💗','🥺','💌','sorry','💞','☁️'];
+function makeParticle(){const p=document.createElement('span');p.className='particle';p.textContent=symbols[Math.floor(Math.random()*symbols.length)];p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*19)+'px';p.style.setProperty('--drift',(Math.random()*130-65)+'px');p.style.animationDuration=(6+Math.random()*7)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),14000);}
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(makeParticle,650);for(let i=0;i<12;i++)setTimeout(makeParticle,i*230);}
 </script></body></html>
