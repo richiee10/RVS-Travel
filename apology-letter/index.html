@@ -79,8 +79,32 @@ document.getElementById('readBtn').addEventListener('click',()=>show('letter'));
 document.getElementById('backBtn').addEventListener('click',()=>show('home'));
 backTop.addEventListener('click',()=>show('home'));
 const zone=document.getElementById('answerZone'),no=document.getElementById('noBtn'),yes=document.getElementById('yesBtn');
-function dodge(){const z=zone.getBoundingClientRect(),b=no.getBoundingClientRect();const maxX=Math.max(0,z.width-b.width),maxY=12;const x=Math.random()*maxX-maxX/2;const y=(Math.random()*2-1)*maxY;no.style.position='absolute';no.style.left='50%';no.style.top='50%';no.style.transform='translate(calc(-50% + '+x+'px),calc(-50% + '+y+'px))';}
-no.addEventListener('pointerenter',dodge);no.addEventListener('pointerdown',e=>{e.preventDefault();dodge()});no.addEventListener('click',e=>{e.preventDefault();dodge()});
+function dodge(e){
+  const pad=18, w=no.offsetWidth, h=no.offsetHeight;
+  const vw=window.innerWidth, vh=window.innerHeight;
+  const yesRect=yes.getBoundingClientRect();
+  const px=e&&Number.isFinite(e.clientX)?e.clientX:vw/2;
+  const py=e&&Number.isFinite(e.clientY)?e.clientY:vh/2;
+  let choices=[];
+  for(let i=0;i<70;i++){
+    const x=pad+Math.random()*Math.max(1,vw-w-pad*2);
+    const y=pad+Math.random()*Math.max(1,vh-h-pad*2);
+    const cx=x+w/2, cy=y+h/2;
+    const fromYes=Math.hypot(cx-(yesRect.left+yesRect.width/2),cy-(yesRect.top+yesRect.height/2));
+    const fromPointer=Math.hypot(cx-px,cy-py);
+    if(fromYes>Math.min(260,Math.min(vw,vh)*.42)&&fromPointer>Math.min(190,Math.min(vw,vh)*.32)) choices.push({x,y,score:fromYes+fromPointer});
+  }
+  if(!choices.length){
+    for(let i=0;i<40;i++){const x=pad+Math.random()*Math.max(1,vw-w-pad*2),y=pad+Math.random()*Math.max(1,vh-h-pad*2);choices.push({x,y,score:Math.hypot(x-px,y-py)});}
+  }
+  choices.sort((a,b)=>b.score-a.score);
+  const pick=choices[Math.floor(Math.random()*Math.min(8,choices.length))];
+  no.style.position='fixed';no.style.left=pick.x+'px';no.style.top=pick.y+'px';
+  no.style.right='auto';no.style.bottom='auto';no.style.transform='none';no.style.zIndex='20';
+}
+no.addEventListener('pointerenter',dodge);
+no.addEventListener('pointerdown',e=>{e.preventDefault();dodge(e)});
+no.addEventListener('click',e=>{e.preventDefault();dodge(e)});
 yes.addEventListener('click',()=>{document.getElementById('yay').classList.add('show');yes.textContent='YAY! 💗';for(let i=0;i<18;i++)setTimeout(makeParticle,i*65);});
 const symbols=['♡','💗','🥺','💌','sorry','💞','☁️'];
 function makeParticle(){const p=document.createElement('span');p.className='particle';p.textContent=symbols[Math.floor(Math.random()*symbols.length)];p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*19)+'px';p.style.setProperty('--drift',(Math.random()*130-65)+'px');p.style.animationDuration=(6+Math.random()*7)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),14000);}
