@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f2eb"><title>I'm Sorry, My Love ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f2eb;--ink:#39332f;--muted:#887c73;--rose:#bd7774;--line:#e9ded4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;display:grid;place-items:center;padding:34px 18px;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:280px;height:280px;border:1px solid #eadbd0;border-radius:50%;pointer-events:none}body:before{top:-170px;left:-130px}body:after{right:-160px;bottom:-170px}
+.wrap{width:min(100%,660px);position:relative}.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin:0 4px 22px}
+.card{background:#fffdfa;border:1px solid #eee5dc;box-shadow:0 24px 70px #5c45300d;padding:clamp(30px,7vw,66px);position:relative}
+.stamp{width:58px;height:58px;border:1px solid #e8c9c3;border-radius:50%;display:grid;place-items:center;color:var(--rose);font-size:25px;margin:0 auto 28px}
+.eyebrow{text-align:center;color:var(--rose);font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+h1{font:500 clamp(38px,8vw,58px)/1.08 'Playfair Display',serif;text-align:center;margin:15px 0 12px;letter-spacing:-.04em}
+h1 em{color:var(--rose);font-weight:500}.sub{text-align:center;color:var(--muted);font:italic 16px 'Playfair Display',serif;margin:0 0 34px}
+.rule{height:1px;background:var(--line);margin:0 0 30px}
+.letter{font-size:14px;line-height:1.95;color:#625951}.letter p{margin:0 0 17px}.letter .dear{font:italic 20px 'Playfair Display',serif;color:var(--ink);margin-bottom:20px}
+.note{background:#f8f1eb;border-left:2px solid #d5a19a;padding:16px 18px;margin:25px 0;font:italic 16px/1.7 'Playfair Display',serif;color:#6c5550}
+.sign{font:italic 22px 'Playfair Display',serif;margin-top:28px;color:var(--rose)}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+button{border:1px solid #d8aaa2;background:#bd7774;color:white;padding:13px 21px;font:500 11px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);background:#a96361}button.secondary{background:transparent;color:#8d6560;border-color:#eadbd0}
+.response{display:none;text-align:center;margin-top:24px;padding:18px;background:#f8f1eb;color:#725954;font:italic 18px 'Playfair Display',serif}.response.show{display:block;animation:fade .5s}
+.foot{text-align:center;color:#a4978e;font-size:10px;letter-spacing:.13em;margin-top:20px}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:480px){.top{font-size:9px}.card{padding:34px 25px}.letter{font-size:13px}}
+</style>
+</head>
+<body><main class="wrap">
+<div class="top"><span>a little note for you</span><span>♡ &nbsp; always</span></div>
+<article class="card">
+<div class="stamp">♡</div><div class="eyebrow">an official-ish statement</div>
+<h1>I'm sorry,<br><em>my love.</em></h1>
+<p class="sub">Please accept this tiny piece of my heart.</p><div class="rule"></div>
+<section class="letter">
+<p class="dear">To my favourite human,</p>
+<p>I would like to formally apologise for my recent behaviour. After a very serious investigation (conducted by me, with absolutely no external supervision), I have concluded that… yes. I was being a little silly.</p>
+<p>I'm sorry for upsetting you, for not getting it right, and for any unnecessary stress I caused. You deserve patience, kindness, and someone who listens properly — especially when that someone is me.</p>
+<div class="note">“I may not always be right, but I am always willing to be bribed into doing better… preferably with a hug.”</div>
+<p>Jokes aside, I really do care about you. I don't want to win an argument; I want us to be okay. I'll try to understand you better, communicate properly, and let my actions do the apologising too.</p>
+<p>Thank you for being you, even when I'm being a certified headache.</p>
+<p class="sign">With love (and a very guilty face),<br>Your favourite troublemaker ♡</p>
+</section>
+<div class="actions"><button id="forgive">I accept your apology ♡</button><button class="secondary" id="hug">Send a virtual hug</button></div>
+<div class="response" id="response" aria-live="polite"></div>
+</article><div class="foot">MADE WITH LOVE · NO REFUNDS ON HUGS</div>
+</main>
+<script>
+const response=document.getElementById('response');
+document.getElementById('forgive').addEventListener('click',()=>{response.textContent='You just made my whole day. I owe you the biggest hug. ♡';response.classList.add('show');});
+document.getElementById('hug').addEventListener('click',()=>{response.textContent=' ༼ つ ❤️ _ ❤️ ༽つ  sending you the warmest hug';response.classList.add('show');});
+</script></body></html>
