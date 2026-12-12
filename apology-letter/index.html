@@ -29,17 +29,17 @@ h1{font-size:clamp(35px,7.4vw,66px);line-height:1.08;letter-spacing:-.045em;marg
 .signature{font:italic 24px 'Playfair Display';color:#d56f90;margin-top:22px}
 .question{margin:34px auto 0;padding-top:27px;border-top:1px solid #f4dce4;text-align:center;position:relative}
 .question h2{font:italic 500 clamp(28px,5vw,39px) 'Playfair Display';margin:0 0 7px;color:#4a303b}.question p{font-size:13px;color:#a17a88;font-weight:800;margin:0 0 20px}
-.answer-zone{height:62px;display:flex;justify-content:center;align-items:center;gap:14px;position:relative;max-width:340px;margin:auto}
-.answer{border:0;border-radius:30px;min-width:112px;padding:12px 22px;font:900 13px 'Nunito';cursor:pointer;transition:transform .2s,box-shadow .2s}
-.yes{color:#fff;background:linear-gradient(110deg,#fa83a7,#e8467c);box-shadow:0 8px 19px #e65b8b3d}.yes:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 12px 23px #e65b8b55}
-.no{color:#9b8990;background:#fff;border:1px solid #f0e1e5;position:relative;z-index:2}
+.answer-zone{height:170px;width:min(100%,440px);display:block;position:relative;margin:10px auto 0;overflow:visible}
+.answer{border:0;border-radius:30px;min-width:112px;padding:12px 22px;font:900 13px 'Nunito';cursor:pointer;position:absolute;transition:left .24s cubic-bezier(.2,.8,.2,1),top .24s cubic-bezier(.2,.8,.2,1),transform .2s,box-shadow .2s}
+.yes{left:22%;top:50%;transform:translate(-50%,-50%);color:#fff;background:linear-gradient(110deg,#fa83a7,#e8467c);box-shadow:0 8px 19px #e65b8b3d}.yes:hover{transform:translate(-50%,calc(-50% - 4px)) scale(1.07);box-shadow:0 12px 23px #e65b8b55}
+.no{left:79%;top:50%;transform:translate(-50%,-50%);color:#9b8990;background:#fff;border:1px solid #f0e1e5;z-index:2;box-shadow:0 5px 14px #a45b7612}
 .yay{display:none;margin:20px auto 0;padding:18px;background:#fff0f4;border-radius:17px;color:#b45c7c;font:italic 20px 'Playfair Display';max-width:430px;animation:pageIn .5s}.yay.show{display:block}
 footer{text-align:center;color:#bd8b9d;font-size:10px;letter-spacing:.12em;font-weight:900;padding:0 15px 22px;position:relative;z-index:2}
 .particle{position:fixed;top:-50px;z-index:0;pointer-events:none;animation:fall linear forwards;filter:drop-shadow(0 3px 5px #d87b9820)}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg);opacity:.12}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-15px) rotate(8deg)}}
 @keyframes pageIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:520px){header{height:54px}.page{min-height:calc(100svh - 54px);padding:24px 13px 38px}.hero{padding:36px 4px}.heart-a{left:1%;top:1%;font-size:30px}.heart-b{right:1%;top:8%;font-size:24px}.heart-c{left:3%;bottom:1%}.heart-d{right:2%;bottom:0}.letter-card{border-radius:21px}.letter-body{font-size:14px}.answer-zone{gap:9px}.answer{min-width:100px}}
+@media(max-width:520px){.answer-zone{height:155px;width:100%}.answer{min-width:98px;padding:11px 17px}header{height:54px}.page{min-height:calc(100svh - 54px);padding:24px 13px 38px}.hero{padding:36px 4px}.heart-a{left:1%;top:1%;font-size:30px}.heart-b{right:1%;top:8%;font-size:24px}.heart-c{left:3%;bottom:1%}.heart-d{right:2%;bottom:0}.letter-card{border-radius:21px}.letter-body{font-size:14px}.answer-zone{gap:9px}.answer{min-width:100px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 </style></head>
 <body>
@@ -79,32 +79,26 @@ document.getElementById('readBtn').addEventListener('click',()=>show('letter'));
 document.getElementById('backBtn').addEventListener('click',()=>show('home'));
 backTop.addEventListener('click',()=>show('home'));
 const zone=document.getElementById('answerZone'),no=document.getElementById('noBtn'),yes=document.getElementById('yesBtn');
-function dodge(e){
-  const pad=18, w=no.offsetWidth, h=no.offsetHeight;
-  const vw=window.innerWidth, vh=window.innerHeight;
-  const yesRect=yes.getBoundingClientRect();
-  const px=e&&Number.isFinite(e.clientX)?e.clientX:vw/2;
-  const py=e&&Number.isFinite(e.clientY)?e.clientY:vh/2;
-  let choices=[];
-  for(let i=0;i<70;i++){
-    const x=pad+Math.random()*Math.max(1,vw-w-pad*2);
-    const y=pad+Math.random()*Math.max(1,vh-h-pad*2);
-    const cx=x+w/2, cy=y+h/2;
-    const fromYes=Math.hypot(cx-(yesRect.left+yesRect.width/2),cy-(yesRect.top+yesRect.height/2));
-    const fromPointer=Math.hypot(cx-px,cy-py);
-    if(fromYes>Math.min(260,Math.min(vw,vh)*.42)&&fromPointer>Math.min(190,Math.min(vw,vh)*.32)) choices.push({x,y,score:fromYes+fromPointer});
-  }
-  if(!choices.length){
-    for(let i=0;i<40;i++){const x=pad+Math.random()*Math.max(1,vw-w-pad*2),y=pad+Math.random()*Math.max(1,vh-h-pad*2);choices.push({x,y,score:Math.hypot(x-px,y-py)});}
-  }
-  choices.sort((a,b)=>b.score-a.score);
-  const pick=choices[Math.floor(Math.random()*Math.min(8,choices.length))];
-  no.style.position='fixed';no.style.left=pick.x+'px';no.style.top=pick.y+'px';
-  no.style.right='auto';no.style.bottom='auto';no.style.transform='none';no.style.zIndex='20';
+// Four fixed escape spots on the RIGHT side of the apology card.
+// The NO button stays visible and never jumps beside the YES button.
+const escapeSpots=[[79,13],[91,50],[79,87],[67,50]];
+let escapeIndex=0,lastDodge=0;
+function moveNo(){
+  const now=Date.now();
+  if(now-lastDodge<260)return;
+  lastDodge=now;
+  escapeIndex=(escapeIndex+1)%escapeSpots.length;
+  const [x,y]=escapeSpots[escapeIndex];
+  no.style.left=x+'%';no.style.top=y+'%';
 }
-no.addEventListener('pointerenter',dodge);
-no.addEventListener('pointerdown',e=>{e.preventDefault();dodge(e)});
-no.addEventListener('click',e=>{e.preventDefault();dodge(e)});
+no.addEventListener('pointerenter',moveNo);
+no.addEventListener('pointerdown',e=>{e.preventDefault();moveNo()});
+no.addEventListener('click',e=>{e.preventDefault();moveNo()});
+zone.addEventListener('pointermove',e=>{
+  const r=no.getBoundingClientRect();
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  if(Math.hypot(e.clientX-cx,e.clientY-cy)<62)moveNo();
+});
 yes.addEventListener('click',()=>{document.getElementById('yay').classList.add('show');yes.textContent='YAY! 💗';for(let i=0;i<18;i++)setTimeout(makeParticle,i*65);});
 const symbols=['♡','💗','🥺','💌','sorry','💞','☁️'];
 function makeParticle(){const p=document.createElement('span');p.className='particle';p.textContent=symbols[Math.floor(Math.random()*symbols.length)];p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*19)+'px';p.style.setProperty('--drift',(Math.random()*130-65)+'px');p.style.animationDuration=(6+Math.random()*7)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),14000);}
